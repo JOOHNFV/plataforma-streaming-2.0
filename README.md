@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VisionStream Pro
 
-## Getting Started
+Uma plataforma de streaming premium desenvolvida com Next.js 15, React 19, TypeScript e Tailwind CSS.
 
-First, run the development server:
+## 🚀 Tecnologias
+
+- **Next.js 15.5.7** - Framework React com Turbopack
+- **React 19** - Biblioteca UI
+- **TypeScript** - Tipagem estática
+- **Tailwind CSS 4** - Estilização
+- **Supabase** - Backend e autenticação
+- **Radix UI** - Componentes acessíveis
+- **Lucide React** - Ícones
+
+## 📋 Funcionalidades
+
+- ✨ Busca com IA integrada
+- 🎬 Catálogo de filmes, séries e animes
+- 📺 Canais de TV ao vivo
+- 👤 Sistema de autenticação
+- ⭐ Favoritos e listas personalizadas
+- 🔔 Central de notificações
+- 🎨 Temas claro e escuro
+- 🔒 Sistema de segurança anti-hack
+- 🔄 Atualizações automáticas
+- 📱 Design responsivo
+
+## 🛠️ Configuração
+
+### Variáveis de Ambiente
+
+Para o projeto funcionar corretamente, você precisa configurar as seguintes variáveis de ambiente:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=sua_url_do_supabase
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sua_chave_anonima_do_supabase
+
+# OpenAI (para busca com IA)
+OPENAI_API_KEY=sua_chave_da_openai
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Importante:** Antes de fazer o deploy, você precisa:
+1. Conectar seu projeto Supabase
+2. Criar as tabelas necessárias no banco de dados
+3. Configurar as variáveis de ambiente na plataforma de deploy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Instalação
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Instalar dependências
+npm install
 
-## Learn More
+# Rodar em desenvolvimento
+npm run dev
 
-To learn more about Next.js, take a look at the following resources:
+# Build de produção
+npm run build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Rodar em produção
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🗄️ Estrutura do Banco de Dados (Supabase)
 
-## Deploy on Vercel
+O projeto requer as seguintes tabelas no Supabase:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `content` - Conteúdo (filmes, séries, animes)
+- `channels` - Canais de TV
+- `categories` - Categorias de conteúdo
+- `subscription_plans` - Planos de assinatura
+- `profiles` - Perfis de usuários
+- `favorites` - Favoritos dos usuários
+- `watch_history` - Histórico de visualização
+- `notifications` - Notificações dos usuários
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Deploy
+
+### Deploy Rápido
+
+O projeto está pronto para deploy! Todas as configurações estão corretas:
+
+- ✅ Build otimizado e testado
+- ✅ Repositório Git configurado
+- ✅ TypeScript sem erros
+- ✅ Middleware de segurança ativo
+- ✅ Sistema de rate limiting
+
+### Plataformas Recomendadas
+
+- **Vercel** (recomendado para Next.js)
+- **Netlify**
+- **Railway**
+- **Render**
+
+## 📱 Recursos
+
+- Sistema de recomendações baseado em IA
+- Busca inteligente de conteúdo
+- Player de vídeo integrado
+- Sistema de avaliações e reviews
+- Compartilhamento social
+- Download de apps para iOS e Android
+- Painel administrativo
+
+## 🔒 Segurança
+
+O projeto inclui:
+- Proteção contra SQL Injection
+- Proteção contra XSS
+- Rate limiting por IP
+- Detecção de atividades suspeitas
+- Headers de segurança configurados
+- Middleware de proteção anti-hack
+
+## 👨‍💻 Desenvolvedor
+
+**Josivane de França Vieira**
+
+## 📄 Licença
+
+© 2024 VisionStream Pro. Todos os direitos reservados.
