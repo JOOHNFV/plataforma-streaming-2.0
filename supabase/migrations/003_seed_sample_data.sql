@@ -1,5 +1,6 @@
 -- VisionStream Pro - Dados de Exemplo
 -- Inserção de dados de teste para demonstração da plataforma
+-- Execute este arquivo por último!
 
 -- =====================================================
 -- CATEGORIAS

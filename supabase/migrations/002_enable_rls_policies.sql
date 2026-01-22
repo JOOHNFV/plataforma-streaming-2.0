@@ -1,5 +1,6 @@
 -- VisionStream Pro - Row Level Security (RLS) Policies
 -- Configuração de políticas de segurança para todas as tabelas
+-- Execute este arquivo em segundo lugar!
 
 -- =====================================================
 -- HABILITAR RLS em todas as tabelas

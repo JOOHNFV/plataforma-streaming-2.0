@@ -1,5 +1,6 @@
 -- VisionStream Pro - Database Schema
 -- Criação de todas as tabelas necessárias para a plataforma
+-- Execute este arquivo primeiro!
 
 -- =====================================================
 -- 1. TABELA: categories (Categorias de Conteúdo)
