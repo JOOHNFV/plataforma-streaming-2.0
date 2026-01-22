@@ -153,11 +153,6 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     return translations[language]?.[key] || key;
   };
 
-  // Evitar flash de conteúdo não estilizado
-  if (!mounted) {
-    return null;
-  }
-
   return (
     <PreferencesContext.Provider value={{ theme, language, setTheme, setLanguage, t }}>
       {children}
