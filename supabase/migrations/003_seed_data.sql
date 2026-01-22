@@ -1,5 +1,6 @@
 -- VisionStream Pro - Dados de Exemplo
 -- Inserção de dados iniciais para teste
+-- Conteúdo de demonstração
 
 -- Categorias
 INSERT INTO categories (name, slug, description, icon) VALUES

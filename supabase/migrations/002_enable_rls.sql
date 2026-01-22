@@ -1,5 +1,6 @@
 -- VisionStream Pro - Segurança RLS
 -- Ativação de Row Level Security
+-- Políticas otimizadas
 
 -- Habilitar RLS
 ALTER TABLE categories ENABLE ROW LEVEL SECURITY;

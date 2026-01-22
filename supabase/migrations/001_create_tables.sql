@@ -1,5 +1,6 @@
 -- VisionStream Pro - Tabelas Principais
 -- Criação do schema básico
+-- Versão otimizada e simplificada
 
 -- Categorias
 CREATE TABLE IF NOT EXISTS categories (
