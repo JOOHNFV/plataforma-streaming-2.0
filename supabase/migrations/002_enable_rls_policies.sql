@@ -24,9 +24,9 @@ CREATE POLICY "Categorias são visíveis para todos"
   ON categories FOR SELECT
   USING (true);
 
-CREATE POLICY "Apenas admins podem criar categorias"
+CREATE POLICY "Usuários autenticados podem criar categorias"
   ON categories FOR INSERT
-  WITH CHECK (auth.role() = 'authenticated');
+  WITH CHECK (auth.uid() IS NOT NULL);
 
 -- =====================================================
 -- POLÍTICAS: content (Leitura pública, escrita restrita)
@@ -35,13 +35,13 @@ CREATE POLICY "Conteúdo é visível para todos"
   ON content FOR SELECT
   USING (true);
 
-CREATE POLICY "Apenas admins podem criar conteúdo"
+CREATE POLICY "Usuários autenticados podem criar conteúdo"
   ON content FOR INSERT
-  WITH CHECK (auth.role() = 'authenticated');
+  WITH CHECK (auth.uid() IS NOT NULL);
 
-CREATE POLICY "Apenas admins podem atualizar conteúdo"
+CREATE POLICY "Usuários autenticados podem atualizar conteúdo"
   ON content FOR UPDATE
-  USING (auth.role() = 'authenticated');
+  USING (auth.uid() IS NOT NULL);
 
 -- =====================================================
 -- POLÍTICAS: channels (Leitura pública)
@@ -50,9 +50,9 @@ CREATE POLICY "Canais são visíveis para todos"
   ON channels FOR SELECT
   USING (true);
 
-CREATE POLICY "Apenas admins podem gerenciar canais"
+CREATE POLICY "Usuários autenticados podem gerenciar canais"
   ON channels FOR ALL
-  USING (auth.role() = 'authenticated');
+  USING (auth.uid() IS NOT NULL);
 
 -- =====================================================
 -- POLÍTICAS: subscription_plans (Leitura pública)
@@ -61,9 +61,9 @@ CREATE POLICY "Planos são visíveis para todos"
   ON subscription_plans FOR SELECT
   USING (true);
 
-CREATE POLICY "Apenas admins podem gerenciar planos"
+CREATE POLICY "Usuários autenticados podem gerenciar planos"
   ON subscription_plans FOR ALL
-  USING (auth.role() = 'authenticated');
+  USING (auth.uid() IS NOT NULL);
 
 -- =====================================================
 -- POLÍTICAS: profiles (Usuários gerenciam seu próprio perfil)
@@ -128,7 +128,7 @@ CREATE POLICY "Usuários veem suas próprias notificações"
   ON notifications FOR SELECT
   USING (auth.uid() = user_id);
 
-CREATE POLICY "Sistema pode criar notificações"
+CREATE POLICY "Sistema pode criar notificações para qualquer usuário"
   ON notifications FOR INSERT
   WITH CHECK (true);
 
@@ -225,5 +225,5 @@ CREATE POLICY "Usuários podem remover itens de suas listas"
   );
 
 -- =====================================================
--- Políticas configuradas com sucesso!
+-- Políticas RLS configuradas com sucesso!
 -- =====================================================
