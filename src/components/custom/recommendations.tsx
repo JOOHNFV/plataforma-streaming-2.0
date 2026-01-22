@@ -6,6 +6,17 @@ import { useAuth } from '@/contexts/auth-context';
 import { supabase, type Content } from '@/lib/supabase';
 import { ContentRow } from './content-row';
 
+interface WatchHistoryItem {
+  content_id: string;
+  content: Content;
+  watched_percentage: number;
+}
+
+interface FavoriteItem {
+  content_id: string;
+  content: Content;
+}
+
 interface RecommendationEngine {
   basedOnHistory: Content[];
   trending: Content[];
@@ -41,14 +52,14 @@ export function Recommendations() {
         .select('content_id, content(*), watched_percentage')
         .eq('user_id', user.id)
         .order('last_watched', { ascending: false })
-        .limit(20);
+        .limit(20) as { data: WatchHistoryItem[] | null };
 
       // 2. Buscar favoritos do usuário
       const { data: favorites } = await supabase
         .from('favorites')
         .select('content_id, content(*)')
         .eq('user_id', user.id)
-        .eq('active', true);
+        .eq('active', true) as { data: FavoriteItem[] | null };
 
       // 3. Extrair categorias e gêneros assistidos
       const watchedCategories = new Set<string>();

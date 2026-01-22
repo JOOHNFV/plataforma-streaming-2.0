@@ -226,7 +226,7 @@ export function AISearch({ onClose }: AISearchProps) {
                     {item.title}
                   </h4>
                   <p className="text-gray-400 text-xs">
-                    {item.type === 'movie' ? 'Filme' : 'Série'} • {item.genre}
+                    {item.type === 'movie' ? 'Filme' : 'Série'}{item.genre ? ` • ${item.genre}` : ''}
                   </p>
                 </div>
               ))}

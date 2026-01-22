@@ -16,6 +16,9 @@ export interface Content {
   rating: number;
   release_year: number;
   is_premium: boolean;
+  category_id?: string;
+  genre?: string;
+  created_at?: string;
 }
 
 export interface Channel {
