@@ -15,7 +15,23 @@ CREATE TABLE IF NOT EXISTS categories (
 );
 
 -- =====================================================
--- 2. TABELA: content (Catálogo de Conteúdo)
+-- 2. TABELA: subscription_plans (Planos de Assinatura)
+-- =====================================================
+CREATE TABLE IF NOT EXISTS subscription_plans (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  description TEXT,
+  price DECIMAL(10,2) NOT NULL,
+  currency TEXT DEFAULT 'BRL',
+  features JSONB DEFAULT '[]',
+  max_screens INTEGER DEFAULT 1,
+  quality TEXT DEFAULT 'HD',
+  is_active BOOLEAN DEFAULT true,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- =====================================================
+-- 3. TABELA: content (Catálogo de Conteúdo)
 -- =====================================================
 CREATE TABLE IF NOT EXISTS content (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -28,7 +44,7 @@ CREATE TABLE IF NOT EXISTS content (
   trailer_url TEXT,
   rating DECIMAL(3,1) DEFAULT 0,
   release_year INTEGER,
-  duration INTEGER, -- em minutos
+  duration INTEGER,
   genre TEXT,
   category_id UUID REFERENCES categories(id) ON DELETE SET NULL,
   is_premium BOOLEAN DEFAULT false,
@@ -38,7 +54,7 @@ CREATE TABLE IF NOT EXISTS content (
 );
 
 -- =====================================================
--- 3. TABELA: channels (Canais de TV ao Vivo)
+-- 4. TABELA: channels (Canais de TV ao Vivo)
 -- =====================================================
 CREATE TABLE IF NOT EXISTS channels (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -49,22 +65,6 @@ CREATE TABLE IF NOT EXISTS channels (
   is_premium BOOLEAN DEFAULT false,
   is_active BOOLEAN DEFAULT true,
   views INTEGER DEFAULT 0,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- =====================================================
--- 4. TABELA: subscription_plans (Planos de Assinatura)
--- =====================================================
-CREATE TABLE IF NOT EXISTS subscription_plans (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  name TEXT NOT NULL,
-  description TEXT,
-  price DECIMAL(10,2) NOT NULL,
-  currency TEXT DEFAULT 'BRL',
-  features JSONB DEFAULT '[]',
-  max_screens INTEGER DEFAULT 1,
-  quality TEXT DEFAULT 'HD',
-  is_active BOOLEAN DEFAULT true,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -176,7 +176,7 @@ CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id);
 CREATE INDEX IF NOT EXISTS idx_reviews_content ON reviews(content_id);
 
 -- =====================================================
--- TRIGGERS para atualização automática de timestamps
+-- FUNÇÃO para atualizar updated_at automaticamente
 -- =====================================================
 CREATE OR REPLACE FUNCTION update_updated_at_column()
 RETURNS TRIGGER AS $$
@@ -186,20 +186,35 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER update_content_updated_at BEFORE UPDATE ON content
-FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+-- =====================================================
+-- TRIGGERS para atualização de timestamps
+-- =====================================================
+DROP TRIGGER IF EXISTS update_content_updated_at ON content;
+CREATE TRIGGER update_content_updated_at
+  BEFORE UPDATE ON content
+  FOR EACH ROW
+  EXECUTE FUNCTION update_updated_at_column();
 
-CREATE TRIGGER update_profiles_updated_at BEFORE UPDATE ON profiles
-FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+DROP TRIGGER IF EXISTS update_profiles_updated_at ON profiles;
+CREATE TRIGGER update_profiles_updated_at
+  BEFORE UPDATE ON profiles
+  FOR EACH ROW
+  EXECUTE FUNCTION update_updated_at_column();
 
-CREATE TRIGGER update_reviews_updated_at BEFORE UPDATE ON reviews
-FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+DROP TRIGGER IF EXISTS update_reviews_updated_at ON reviews;
+CREATE TRIGGER update_reviews_updated_at
+  BEFORE UPDATE ON reviews
+  FOR EACH ROW
+  EXECUTE FUNCTION update_updated_at_column();
 
-CREATE TRIGGER update_custom_lists_updated_at BEFORE UPDATE ON custom_lists
-FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+DROP TRIGGER IF EXISTS update_custom_lists_updated_at ON custom_lists;
+CREATE TRIGGER update_custom_lists_updated_at
+  BEFORE UPDATE ON custom_lists
+  FOR EACH ROW
+  EXECUTE FUNCTION update_updated_at_column();
 
 -- =====================================================
--- TRIGGER para criar perfil automaticamente ao registrar
+-- FUNÇÃO para criar perfil automaticamente
 -- =====================================================
 CREATE OR REPLACE FUNCTION create_profile_for_user()
 RETURNS TRIGGER AS $$
@@ -211,24 +226,21 @@ BEGIN
     COALESCE(NEW.raw_user_meta_data->>'full_name', SPLIT_PART(NEW.email, '@', 1))
   );
   RETURN NEW;
+EXCEPTION
+  WHEN OTHERS THEN
+    RETURN NEW;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
+-- =====================================================
+-- TRIGGER para criar perfil no registro
+-- =====================================================
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
-AFTER INSERT ON auth.users
-FOR EACH ROW EXECUTE FUNCTION create_profile_for_user();
+  AFTER INSERT ON auth.users
+  FOR EACH ROW
+  EXECUTE FUNCTION create_profile_for_user();
 
 -- =====================================================
--- Sucesso!
+-- Tabelas criadas com sucesso! ✅
 -- =====================================================
-COMMENT ON TABLE categories IS 'Categorias de conteúdo (Animes, Infantil, Ação, etc)';
-COMMENT ON TABLE content IS 'Catálogo principal de filmes, séries e documentários';
-COMMENT ON TABLE channels IS 'Canais de TV ao vivo';
-COMMENT ON TABLE subscription_plans IS 'Planos de assinatura disponíveis';
-COMMENT ON TABLE profiles IS 'Perfis dos usuários da plataforma';
-COMMENT ON TABLE favorites IS 'Lista de favoritos dos usuários';
-COMMENT ON TABLE watch_history IS 'Histórico de visualização para recomendações';
-COMMENT ON TABLE notifications IS 'Sistema de notificações dos usuários';
-COMMENT ON TABLE reviews IS 'Avaliações e comentários sobre o conteúdo';
-COMMENT ON TABLE custom_lists IS 'Listas personalizadas criadas pelos usuários';
-COMMENT ON TABLE custom_list_items IS 'Itens dentro das listas personalizadas';
