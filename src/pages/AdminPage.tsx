@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 import { Play, Database, Loader2 } from 'lucide-react';
 import { populateContent } from '@/scripts/populate-content';

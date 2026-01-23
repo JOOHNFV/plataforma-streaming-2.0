@@ -1,10 +1,8 @@
-'use client';
-
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/auth-context';
 import { supabase, type Content } from '@/lib/supabase';
 import { List, Eye, ArrowLeft, Trash2, Loader2, Globe, Lock } from 'lucide-react';
-import Link from 'next/link';
 import { FavoriteListsManager } from '@/components/custom/favorite-lists-manager';
 
 interface FavoriteList {

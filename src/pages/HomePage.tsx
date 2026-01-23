@@ -1,7 +1,6 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Play, Tv, Film, Sparkles, Search, Eye, User, LogOut, List } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { HeroSection } from '@/components/custom/hero-section';
 import { ContentRow } from '@/components/custom/content-row';
 import { ChannelsSection } from '@/components/custom/channels-section';
@@ -17,7 +16,6 @@ import { SettingsPanel } from '@/components/custom/settings-panel';
 import { useAuth } from '@/contexts/auth-context';
 import { usePreferences } from '@/contexts/preferences-context';
 import { supabase, type Content, type Channel, type SubscriptionPlan } from '@/lib/supabase';
-import Link from 'next/link';
 
 interface Category {
   id: string;
@@ -25,7 +23,7 @@ interface Category {
   slug: string;
 }
 
-export default function Home() {
+export default function HomePage() {
   const { user, profile, signOut } = useAuth();
   const { theme } = usePreferences();
   const [content, setContent] = useState<Content[]>([]);
