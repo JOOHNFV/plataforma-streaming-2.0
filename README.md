@@ -45,6 +45,8 @@ OPENAI_API_KEY=sua_chave_da_openai
 2. Criar as tabelas necessárias no banco de dados
 3. Configurar as variáveis de ambiente na plataforma de deploy
 
+**📖 Guia Completo de Deploy:** Veja [DEPLOY.md](./DEPLOY.md) para instruções passo a passo
+
 ### Instalação
 
 ```bash
